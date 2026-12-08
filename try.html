@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Try it — Eco-Driving Assistant</title><link rel="stylesheet" href="assets/style.css"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Noto+Sans+Bengali:wght@500;700&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/fx.css"></head><body><nav class="nav"><a href="index.html">Eco-Driving Assistant</a><div class="l"><a href="index.html#sdg">Goals</a><a href="impact.html">Impact</a><a href="try.html">Try it</a></div></nav>
+<div class="wrap"><header><h1 class="big">Try for your destination</h1>
+<p class="lead">Dhaka routes are coming soon. The recorded demo trips are unlocked below.</p></header>
+<section class="grid"><div class="dest lock"><b>Kamalapur → Gulistan</b><span>🔒 Coming soon</span></div><div class="dest lock"><b>Mirpur 10 → Motijheel</b><span>🔒 Coming soon</span></div><div class="dest lock"><b>Rampura → Uttara</b><span>🔒 Coming soon</span></div><div class="dest lock"><b>Dhanmondi → Banani</b><span>🔒 Coming soon</span></div><a class="dest open" href="#advisor"><b>Recorded demo trips</b><span>✅ Unlocked · 12 trips</span></a></section>
+<div id="advisor" style="display:grid;gap:14px"><section class="p"><label for="trip">Trip</label><select id="trip"></select>
+<label for="sol" style="margin-top:12px">Energy–time trade-off</label>
+<input id="sol" type="range" min="0" max="0" step="1"><div class="ends"><span>Lowest energy</span><span>Fastest</span></div>
+<div class="row" style="margin-top:6px"><button class="b" id="best">Best energy saving</button><button class="b" id="fast">Fastest</button></div></section>
+<section class="p"><div class="st"><div><b id="e"></b><span>predicted energy vs recorded driver</span></div><div><b id="t"></b><span id="tl"></span></div><div><b id="v"></b><span id="vl"></span></div></div><p id="sum"></p></section>
+<section class="p"><h2>Route coloured by speed</h2><div class="row" style="margin-bottom:8px"><button class="b" data-mode="opt" aria-pressed="true">Optimized</button><button class="b" data-mode="rec" aria-pressed="false">Recorded</button></div>
+<svg id="map" viewBox="0 0 600 400" role="img" aria-label="Trip route drawn from GPS, coloured by speed"></svg>
+<div class="leg"><span>0</span><i style="background:#b42318"></i><i style="background:#d4571f"></i><i style="background:#e08a1e"></i><i style="background:#d9b82a"></i><i style="background:#a6c23a"></i><i style="background:#6bb34a"></i><i style="background:#3a9a5b"></i><i style="background:#1f7a4d"></i><span id="lmax"></span></div>
+<p class="note" style="margin:8px 0 0">Green dot is the start, dark dot the end. Drawn from the map-matched GPS trace, without a basemap.</p></section>
+<section class="p"><h2>Speed over the trip</h2><svg id="ch" viewBox="0 0 600 240" role="img" aria-label="Recorded and optimized speed over time"></svg>
+<div class="key"><u style="background:var(--hum)"></u>Recorded<u style="background:var(--acc)"></u>Optimized</div></section>
+<section class="p"><h2>Pareto front</h2><svg id="pf" viewBox="0 0 600 260" role="img" aria-label="Predicted energy against average speed for each optimized profile"></svg>
+<p class="note" style="margin:6px 0 0">Tap a point to select it. Green points use less predicted energy than the recorded driver; orange points use more.</p></section>
+</div>
+<section class="p"><h2>How much carbon did you save?</h2><div class="row"><label for="ef" style="margin:0">Baseline g CO₂/km</label><input id="ef" type="number" min="0" step="10"></div>
+<div class="st" style="margin-top:10px"><div><b id="co2"></b><span id="co2l"></span></div><div><b id="fuel"></b><span id="fuell"></span></div></div>
+<p class="note" style="margin:8px 0 0">Estimate, not a measurement: distance × baseline × predicted energy saving. The default is an assumed typical petrol car; replace it with your vehicle’s value.</p></section>
+<section><h2 style="font-size:24px">Why choose us</h2><div class="grid">
+<div class="p"><h2>Learns from real trips</h2><span class="note">Trained on recorded driving data, not only physics simulation.</span></div>
+<div class="p"><h2>You choose the balance</h2><span class="note">A set of energy–time options instead of one fixed answer.</span></div>
+<div class="p"><h2>Aimed at Dhaka’s congestion</h2><span class="note">A Dhaka data pilot is planned to adapt the model to local roads.</span></div>
+<div class="p"><h2>Advisory only</h2><span class="note">Suggestions for the driver; it never controls the vehicle.</span></div>
+<div class="p"><h2>Honest about limits</h2><span class="note">Savings are predicted from US data; field tests in Dhaka come next.</span></div></div></section></div>
+<script src="assets/data.js"></script><script src="assets/advisor.js"></script><script>
+$('ef').value=window.ECO.ef;
+const _r=render;render=function(){_r();carbon()};
+function carbon(){const s=T.solutions[S],c=T.dist_km*(+$('ef').value||0)*s.saving_pct/100;$('co2').textContent=Math.abs(c).toFixed(0)+' g CO₂';$('co2l').textContent=(c>=0?'estimated saved':'estimated extra')+' on this trip with the selected profile';$('fuel').textContent=Math.abs(c/2.35).toFixed(0)+' mL petrol';$('fuell').textContent=c>=0?'estimated saved (CO₂ ÷ 2.35 kg/L)':'estimated extra (CO₂ ÷ 2.35 kg/L)'}
+$('ef').oninput=carbon;render();
+</script><script src="assets/vendor/gsap.min.js"></script><script src="assets/vendor/ScrollTrigger.min.js"></script><script src="assets/fx.js"></script></body></html>
